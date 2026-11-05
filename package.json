@@ -1,0 +1,17 @@
+{
+  "name": "notes-api-2324802010245",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 1 — Hello Cloud API — Nguyễn Xuân Hương, 2324802010245",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

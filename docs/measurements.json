@@ -1,0 +1,29 @@
+{
+  "student": "Nguyễn Xuân Hương",
+  "studentId": "2324802010245",
+  "github": "hunhn",
+  "local": {
+    "cpus": 16,
+    "memoryGB": 15.4,
+    "platform": "Windows 11 Home Single Language (Windows_NT 10.0.26200)",
+    "node": "v24.19.0"
+  },
+  "codespaceCreateClickedAt": "2026-11-05T07:53:13.347Z",
+  "codespace": {
+    "host": "codespaces-ac9daf",
+    "cpus": 2,
+    "memoryGB": 7.8,
+    "platform": "Linux 6.8.0-1064-azure",
+    "observedAt": "2026-11-05T08:58:55.296Z"
+  },
+  "phoneTest": {
+    "success": true,
+    "port": 3000,
+    "visibilityAfterTest": "Private"
+  },
+  "billing": {
+    "meteredUSD": 0,
+    "includedUsageUSD": 0,
+    "coreHours": null
+  }
+}

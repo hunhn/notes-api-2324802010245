@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Báo cáo Bài 1 điện toán đám mây của Nguyễn Xuân Hương, MSSV 2324802010245.">
+  <title>Bài 1 · Nguyễn Xuân Hương · Hello Cloud</title>
+  <style>
+    :root { color-scheme: light; --ink: #192b40; --blue: #145bac; --line: #d9e2ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6fa; color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+    main { max-width: 1060px; margin: auto; padding: 40px 22px 64px; }
+    header { padding: 32px; border-radius: 18px; background: #102d4d; color: #fff; }
+    .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #accfeb; }
+    h1 { font-size: clamp(27px, 5vw, 42px); line-height: 1.2; margin: 12px 0 20px; }
+    header p { margin: 6px 0; }
+    h2 { font-size: 22px; line-height: 1.35; margin-top: 0; }
+    h3 { font-size: 17px; margin: 24px 0 8px; }
+    section { margin-top: 24px; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    a { color: var(--blue); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    code { background: #eef3f8; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+    .notice { background: #fff7e6; border-left: 4px solid #bc7810; padding: 14px 18px; margin: 22px 0 0; }
+    .pending { color: #86510c; font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { border: 1px solid var(--line); padding: 12px; text-align: left; vertical-align: top; min-width: 170px; }
+    th { background: #edf4fc; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 10px; }
+    .muted, footer { color: #546579; font-size: 14px; }
+    footer { margin-top: 24px; }
+    @media (max-width: 600px) { main { padding: 18px 12px 32px; } header, section { padding: 20px; } }
+    @media print { body { background: white; } main { padding: 0; } header { color: #192b40; background: white; border: 1px solid #d9e2ec; } .eyebrow { color: #546579; } section { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Điện toán đám mây · Bài thực hành 01</div>
+    <h1>Lập trình trên máy ảo<br>đám mây đầu tiên</h1>
+    <p><strong>Nguyễn Xuân Hương</strong> · MSSV: <strong>2324802010245</strong></p>
+    <p>GitHub: hunhn · Hạn nộp: 05/11/2026</p>
+  </header>
+
+  <p class="notice"><strong>Bản báo cáo đang chờ bổ sung minh chứng.</strong> Những ô “Chưa đo” và “Chưa thực hiện” phải được thay bằng kết quả thực tế trước khi nộp. Các liên kết bên dưới là địa chỉ dự kiến, chỉ sử dụng được sau khi tạo repo và bật Pages.</p>
+
+  <section>
+    <h2>1. Sản phẩm và môi trường</h2>
+    <ul>
+      <li>Repo dự kiến: <a href="https://github.com/hunhn/notes-api-2324802010245">hunhn/notes-api-2324802010245</a>.</li>
+      <li>GitHub Pages dự kiến: <a href="https://hunhn.github.io/notes-api-2324802010245/">Trang báo cáo Bài 1</a>.</li>
+      <li>Môi trường theo cấu hình: GitHub Codespaces, Node.js 22, Express; Docker và JDK 25 + Maven phục vụ các bài tiếp theo.</li>
+      <li>API: <code>GET /</code>, tách <code>src/app.js</code> và <code>src/server.js</code>.</li>
+    </ul>
+    <p class="muted">GitHub Pages chỉ phục vụ báo cáo tĩnh. API Node.js chạy trong Codespace và dừng phục vụ khi Codespace bị Stop.</p>
+  </section>
+
+  <section>
+    <h2>2. Kết quả đo và so sánh</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Tiêu chí</th><th scope="col">Máy cá nhân</th><th scope="col">Codespace</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Thời gian từ lúc bắt đầu đến khi chạy được node -v</th><td>Node.js v24.19.0 đã có sẵn; không đo thời gian cài đặt.</td><td class="pending">Chưa đo</td></tr>
+          <tr><th scope="row">Số CPU, RAM</th><td class="pending">16 CPU logic; 15,4 GB RAM</td><td class="pending">2 CPU logic; 7,8 GB RAM (đo từ API GET /)</td></tr>
+          <tr><th scope="row">Hệ điều hành</th><td class="pending">Windows 11 Home Single Language (10.0.26200)</td><td class="pending">Chưa lấy platform từ API</td></tr>
+          <tr><th scope="row">Cách truy cập từ thiết bị khác</th><td>Thông thường dùng IP mạng LAN và mở cổng qua tường lửa; muốn truy cập từ Internet cần cấu hình thêm.</td><td>URL HTTPS do Codespaces chuyển tiếp cổng 3000; đặt Public để thử trên điện thoại rồi chuyển lại Private. <span class="pending">Đã truy cập API thành công bằng điện thoại và chuyển cổng về Private.</span></td></tr>
+          <tr><th scope="row">Chi phí, đo bằng gì</th><td>Chi phí mua máy, điện và Internet; mức thực tế: <span class="pending">chưa ghi</span>.</td><td>Tài nguyên được đo theo core-giờ và GB-tháng lưu trữ. Usage thực tế: <span class="pending">chưa ghi</span>; cần đính kèm ảnh Billing Usage.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Thời điểm bấm tạo Codespace: <strong>14:53:13 ngày 05/11/2026 (UTC+7)</strong>.</li>
+      <li>Thời điểm terminal sẵn sàng / chạy được <code>node -v</code>: <span class="pending">Chưa ghi / Chưa ghi</span>.</li>
+      <li>Phiên bản Node.js thực tế: <strong>v22.23.4</strong>.</li>
+    </ul>
+    <p class="muted">Ghi đúng số API trả về. Các hàm của mô-đun os có thể phản ánh tài nguyên hệ thống nhìn thấy từ container; đối chiếu thêm loại máy trong Codespaces, không tự thay bằng con số 2 CPU hay RAM giả định.</p>
+  </section>
+
+  <section>
+    <h2>3. Năm đặc tính NIST và thao tác đối chiếu</h2>
+    <p>Đây là phần giải thích cần đối chiếu sau khi hoàn thành thao tác thực tế.</p>
+    <ol>
+      <li><strong>Tự phục vụ theo yêu cầu:</strong> chọn “Create codespace on main” để yêu cầu môi trường lập trình mà không phải nhờ quản trị viên cài từng máy.</li>
+      <li><strong>Truy cập mạng rộng:</strong> truy cập IDE bằng trình duyệt và mở URL HTTPS của API trên điện thoại khi cổng được đặt Public.</li>
+      <li><strong>Gộp tài nguyên:</strong> môi trường được cấp từ hạ tầng chung của nhà cung cấp; sinh viên không lựa chọn máy chủ vật lý. Việc quan sát hostname chỉ hỗ trợ thảo luận, không tự chứng minh được cơ chế phân bổ tài nguyên.</li>
+      <li><strong>Co giãn nhanh:</strong> thao tác tạo, Stop và Start cho thấy khả năng cấp phát, thu hồi môi trường theo nhu cầu. Bài này chưa đo việc tăng/giảm tài nguyên hoặc tự động mở rộng API theo tải.</li>
+      <li><strong>Dịch vụ đo lường được:</strong> xem Billing Usage để theo dõi mức sử dụng tài nguyên, đối chiếu core-giờ và lưu trữ với hạn mức tài khoản.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>4. Trả lời câu hỏi phản biện</h2>
+    <h3>Câu 1. Host có đổi sau một ngày và sau Stop/Start không?</h3>
+    <p>Kết quả thực tế: host lần 1 = <code>codespaces-ac9daf</code>; host lần 2 = <span class="pending">chưa ghi</span>; thời điểm hai lần gọi = <span class="pending">chưa ghi</span>.</p>
+    <p>Không thể khẳng định trước host sẽ đổi. Nếu đổi, đó là dấu hiệu định danh môi trường đã thay đổi; nếu giữ nguyên, cũng không đủ kết luận vẫn dùng cùng máy vật lý. Hostname trong API là định danh nhìn từ môi trường chạy ứng dụng. Nhà cung cấp quản lý việc bố trí tài nguyên trong hạ tầng chung, còn người dùng không trực tiếp chọn máy vật lý.</p>
+    <h3>Câu 2. Codespaces là IaaS, PaaS hay SaaS?</h3>
+    <p>Trong cách sử dụng của bài này, có thể lập luận Codespaces gần với <strong>PaaS</strong>: nhà cung cấp quản lý hạ tầng và máy chủ nền; người học cấu hình container/runtime, viết mã nguồn và chạy ứng dụng. Người học không tự cấp máy ảo trống rồi quản trị toàn bộ hệ điều hành như mô hình IaaS điển hình. Xét riêng IDE hoàn chỉnh dùng qua trình duyệt, Codespaces cũng có góc nhìn SaaS; vì vậy cần nêu rõ phạm vi phân loại là môi trường thực thi và phát triển ứng dụng.</p>
+    <h3>Câu 3. Hai hạn chế được khắc phục và một rủi ro mới</h3>
+    <ol>
+      <li><strong>Giảm khác biệt môi trường:</strong> cấu hình devcontainer dùng chung giúp các máy tránh lệch phiên bản Node.js, Java và công cụ.</li>
+      <li><strong>Giảm công cài đặt và phụ thuộc máy phòng lab:</strong> có thể mở môi trường qua trình duyệt từ thiết bị khác và tiếp tục dùng mã nguồn trên GitHub.</li>
+      <li><strong>Rủi ro phụ thuộc dịch vụ và kết nối:</strong> mất Internet hoặc hết hạn mức Codespaces có thể làm gián đoạn thực hành. Cần Stop khi rời máy và theo dõi Usage.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>5. Minh chứng và kiểm tra trước khi nộp</h2>
+    <ul>
+      <li><strong>Đã thực hiện:</strong> xác nhận GET / trả JSON có host, cpus, memoryGB.</li>
+      <li><strong>Đã thực hiện:</strong> mở URL Public bằng điện thoại và chuyển cổng về Private.</li>
+      <li><span class="pending">Chưa thực hiện:</span> hoàn thành bảng số liệu và xác nhận trang GitHub Pages mở được.</li>
+      <li><span class="pending">Chưa đính kèm:</span> ảnh chụp trang Settings → Billing → Usage. Nộp ảnh riêng theo yêu cầu lớp; chỉ thêm vào repo Public sau khi kiểm tra thông tin cá nhân hiển thị trong ảnh.</li>
+      <li><span class="pending">Chưa thực hiện:</span> Stop Codespace sau buổi học.</li>
+    </ul>
+  </section>
+  <footer>Nguyễn Xuân Hương · 2324802010245 · Bài 1 — Hello Cloud</footer>
+</main>
+</body>
+</html>
