@@ -5,6 +5,8 @@ const Note = require('../models/note');
 const { bucket } = require('../storage');
 
 const router = express.Router();
+const requireAuth = require('../middleware/auth');
+router.use(requireAuth);
 
 // Gioi han tep tai len toi da 2 MB
 const upload = multer({
@@ -14,9 +16,8 @@ const upload = multer({
 
 // 1. Lay danh sach ghi chu
 router.get('/', async (req, res) => {
-  const filter = req.query.tag
-    ? { tags: String(req.query.tag) }
-    : {};
+  const filter = { owner: req.user.sub };
+  if (req.query.tag) filter.tags = String(req.query.tag);
 
   const notes = await Note.find(filter)
     .sort({ createdAt: -1 })
@@ -27,7 +28,7 @@ router.get('/', async (req, res) => {
 
 // 2. Lay ghi chu theo ID
 router.get('/:id', async (req, res) => {
-  const note = await Note.findById(req.params.id);
+  const note = await Note.findOne({ _id: req.params.id, owner: req.user.sub });
 
   if (!note) {
     return res.status(404).json({
@@ -42,11 +43,7 @@ router.get('/:id', async (req, res) => {
 router.post('/', async (req, res) => {
   const { title, content, tags } = req.body ?? {};
 
-  const note = await Note.create({
-    title,
-    content,
-    tags
-  });
+  const note = await Note.create({ title, content, tags, owner: req.user.sub });
 
   res.status(201).json(note);
 });
@@ -55,8 +52,8 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
   const { title, content, tags } = req.body ?? {};
 
-  const note = await Note.findByIdAndUpdate(
-    req.params.id,
+  const note = await Note.findOneAndUpdate(
+    { _id: req.params.id, owner: req.user.sub },
     { title, content, tags },
     { new: true, runValidators: true }
   );
@@ -72,9 +69,7 @@ router.put('/:id', async (req, res) => {
 
 // 5. Xoa ghi chu
 router.delete('/:id', async (req, res) => {
-  const note = await Note.findByIdAndDelete(
-    req.params.id
-  );
+  const note = await Note.findOneAndDelete({ _id: req.params.id, owner: req.user.sub });
 
   if (!note) {
     return res.status(404).json({
@@ -96,9 +91,7 @@ router.post(
       });
     }
 
-    const note = await Note.findById(
-      req.params.id
-    );
+    const note = await Note.findOne({ _id: req.params.id, owner: req.user.sub });
 
     if (!note) {
       return res.status(404).json({

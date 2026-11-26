@@ -3,10 +3,19 @@ const express = require('express');
 const os = require('os');
 const notesRouter = require('./routes/notes');
 
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const mongoose = require('mongoose');
+const authRouter = require('./routes/auth');
+
+mongoose.set('sanitizeFilter', true);
+
 const app = express();
+app.set('trust proxy', 1);
+app.use(helmet());
 
 // Cho phep API nhan du lieu JSON
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 
 // API Hello Cloud - giu nguyen Bai 1
 app.get('/', (req, res) => {
@@ -24,6 +33,11 @@ app.get('/', (req, res) => {
 });
 
 // API CRUD ghi chu - Bai 3
+app.use('/auth', rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20
+}), authRouter);
+
 app.use('/notes', notesRouter);
 
 // Middleware xu ly loi
