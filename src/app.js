@@ -1,4 +1,3 @@
-
 const express = require('express');
 const os = require('os');
 const notesRouter = require('./routes/notes');
@@ -7,15 +6,36 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const mongoose = require('mongoose');
 const authRouter = require('./routes/auth');
+const { register, metricsMiddleware } = require('./metrics'); // [Bài 6] Import metrics
 
 mongoose.set('sanitizeFilter', true);
 
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
+app.use(metricsMiddleware); // [Bài 6] Đặt ngay sau helmet() để đo toàn bộ request
 
 // Cho phep API nhan du lieu JSON
 app.use(express.json({ limit: '100kb' }));
+
+// [Bài 6] Endpoint kiểm tra sức khỏe (đặt trước /notes và /auth)
+app.get('/health', (req, res) => {
+  const dbUp = mongoose.connection.readyState === 1;
+  res.status(dbUp ? 200 : 503).json({
+    status: dbUp ? 'ok' : 'degraded',
+    db: dbUp ? 'up' : 'down',
+    uptimeSec: Math.round(process.uptime()),
+    version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || 'local'
+  });
+});
+
+// [Bài 6] Endpoint xuất số đo Prometheus (chỉ mở khi ENABLE_METRICS=true)
+if (process.env.ENABLE_METRICS === 'true') {
+  app.get('/metrics', async (req, res) => {
+    res.set('Content-Type', register.contentType);
+    res.end(await register.metrics());
+  });
+}
 
 // API Hello Cloud - giu nguyen Bai 1
 app.get('/', (req, res) => {
